@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import NoteForm from "./components/NoteForm";
-
+import "./App.css";
 const API = "http://localhost:5000/api/notes";
 
 function App() {
@@ -23,7 +23,7 @@ function App() {
   };
 
   return (
-    <div style={{ padding: "20px", maxWidth: "600px", margin: "auto" }}>
+    <div className="container">
       <h2>Notes App</h2>
 
       <NoteForm
@@ -35,13 +35,15 @@ function App() {
       <hr />
 
       {notes.map((note) => (
-        <div key={note._id} style={{ border: "1px solid #ccc", padding: "10px", marginBottom: "10px" }}>
+        <div key={note._id} className="note">
           <h4>{note.title}</h4>
           <p>{note.content}</p>
+          <div className="note-actions">
           <button onClick={() => setEditNote(note)}>Edit</button>
-          <button onClick={() => deleteNote(note._id)} style={{ marginLeft: "10px" }}>
+          <button onClick={() => deleteNote(note._id)} >
             Delete
           </button>
+          </div>
         </div>
       ))}
     </div>
